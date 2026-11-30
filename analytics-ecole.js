@@ -5,16 +5,18 @@
   const ID = 'G-DP3TNQYD2R';
   const KEY = 'ecole-statistiques-v1';
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-  // Liste fermée : aucune collecte sur le Cabinet, les articles de santé et les autres pages.
-  const allowed = new Map([
-    ['/', 'Accueil – École'],
-    ['/shiatsu-pro.html', 'Formation professionnelle'],
-    ['/leadership/', 'Formation leadership'],
-    ['/stage-intuition/', 'Stage intuition'],
-    ['/stage-ressenti-avant-le-geste/', 'Stage ressenti avant le geste'],
-  ]);
+  // Mesure sur toutes les pages du site (avec consentement uniquement).
+  const HOSTS = ['ecole-shiatsu-guylaine-juan.com', 'www.ecole-shiatsu-guylaine-juan.com'];
   const path = location.pathname.replace(/\/index\.html$/i, '/');
-  const eligible = allowed.has(path) && location.hostname === 'ecole-shiatsu-guylaine-juan.com';
+  const eligible = HOSTS.includes(location.hostname);
+  // Seuls les paramètres de campagne sont conservés dans l'URL envoyée à Google.
+  const CAMPAIGN = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','gbraid','wbraid','fbclid','msclkid'];
+  function campaignQuery() {
+    const kept = new URLSearchParams();
+    new URLSearchParams(location.search).forEach((v, k) => { if (CAMPAIGN.includes(k)) kept.append(k, v); });
+    const q = kept.toString();
+    return q ? '?' + q : '';
+  }
   const disableKey = 'ga-disable-' + ID;
   window[disableKey] = true;
   let started = false;
@@ -34,8 +36,7 @@
     try {
       const r = new URL(document.referrer);
       if (r.origin === location.origin) {
-        const p = r.pathname.replace(/\/index\.html$/i, '/');
-        return allowed.has(p) ? r.origin + p : '';
+        return r.origin + r.pathname.replace(/\/index\.html$/i, '/');
       }
       if (r.protocol === 'https:' || r.protocol === 'http:') {
         const h = r.hostname.toLowerCase();
@@ -46,10 +47,6 @@
   }
   function start() {
     if (!eligible || choice !== 'yes' || started) return;
-    // Ne jamais démarrer sur une URL contenant des paramètres non prévus ou un fragment.
-    // Les paramètres publicitaires et UTM ne sont pas transmis dans l'URL de page.
-    const permitted = new Set(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','gbraid','wbraid','msclkid']);
-    if ([...new URLSearchParams(location.search).keys()].some(k => !permitted.has(k))) return;
     started = true;
     window[disableKey] = false;
     window.dataLayer = window.dataLayer || [];
@@ -57,7 +54,7 @@
     gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    const page = {page_location:location.origin + path,page_title:allowed.get(path),page_referrer:safeReferrer()};
+    const page = {page_location:location.origin + path + campaignQuery(),page_title:document.title,page_referrer:safeReferrer()};
     gtag('config',ID,{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false});
     gtag('event','page_view',{...page,send_to:ID});
     const s = document.createElement('script');
@@ -107,7 +104,7 @@
     const foot=document.querySelector('footer'); (foot || document.body).appendChild(settings);
     banner=element('section'); banner.id='ecole-stats-panel'; banner.hidden=true; banner.setAttribute('aria-label','Préférences de mesure d’audience');
     banner.appendChild(element('strong','Vos préférences de cookies'));
-    banner.appendChild(element('p','Avec votre accord, Google Analytics mesure les visites de certaines pages de formation de notre site. Vous pouvez refuser sans conséquence sur votre navigation. Votre choix est mémorisé pendant 180 jours et peut être modifié à tout moment. Aucune mesure publicitaire n’est activée par ce dispositif.'));
+    banner.appendChild(element('p','Avec votre accord, Google Analytics mesure la fréquentation des pages de notre site. Vous pouvez refuser sans conséquence sur votre navigation. Votre choix est mémorisé pendant 180 jours et peut être modifié à tout moment. Aucune mesure publicitaire n’est activée par ce dispositif.'));
     if (!eligible) banner.appendChild(element('p','La mesure Google Analytics est désactivée sur cette page.'));
     const p=element('p'); const policy=element('a','Politique de confidentialité'); policy.href='/politique-confidentialite/'; p.appendChild(policy); p.appendChild(document.createTextNode(' · ')); const link=element('a','Traitement par Google'); link.href='https://policies.google.com/technologies/partner-sites?hl=fr'; link.target='_blank';link.rel='noopener noreferrer';p.appendChild(link);banner.appendChild(p);
     const actions=element('div');actions.className='ecole-stats-actions';
