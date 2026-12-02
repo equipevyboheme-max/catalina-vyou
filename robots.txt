@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ecole-shiatsu-guylaine-juan.com/sitemap.xml
