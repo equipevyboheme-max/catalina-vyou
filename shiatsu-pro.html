@@ -1110,6 +1110,11 @@ section { padding: 88px 0; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+/* Tarif affiché près des boutons */
+.offre-prix { margin-top: 22px; font-size: 1rem; color: rgba(253, 251, 248, 0.88); }
+.offre-prix strong { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; color: var(--dore); margin-left: 6px; }
+.offre-prix-bloc { margin: 6px 0 4px; font-family: var(--serif); font-size: 2.2rem; color: var(--brun); }
+.offre-prix-bloc span { font-family: var(--sans); font-size: 0.95rem; color: var(--texte-doux); margin-left: 6px; }
     </style>
 </head>
 <body>
@@ -1184,7 +1189,7 @@ section { padding: 88px 0; }
                 </ul>
 
                 <div class="drawer-cta">
-                    <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-brun">Réserver un échange</a>
+                    <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-brun">Réserver un échange de 15 min</a>
                     <a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan." class="btn btn-contour-brun">Contacter l'école</a>
                     <p class="contact-line on-light">Par téléphone ou SMS : <a href="tel:+33768928854">07 68 92 88 54</a></p>
                 </div>
@@ -1221,14 +1226,15 @@ section { padding: 88px 0; }
 
                 <div class="hero-inner stage-hero-inner">
                     <p class="eyebrow">Formation professionnelle · Shiatsu &amp; MTC</p>
-                    <h1 id="pro-titre" class="stage-title">Formation professionnelle en Shiatsu et médecine traditionnelle chinoise <span>Apprendre à faire un bilan avant de choisir son geste</span></h1>
+                    <h1 id="pro-titre" class="stage-title">Formation Shiatsu professionnel – reconversion et soignants <span>Apprendre à faire un bilan avant de choisir son geste</span></h1>
                     <p class="hero-lead">
                         Vous souhaitez devenir praticien de Shiatsu, vous reconvertir ou enrichir votre pratique de réflexologue ?
                         Cette formation vous transmet une approche complète du Shiatsu et de la médecine traditionnelle chinoise,
                         avec une attention particulière portée à la compréhension de la personne avant la pratique.
                     </p>
+                    <p class="offre-prix">Tarif :<strong>4 500 €</strong> · 2 week-ends de pratique compris · paiement échelonné possible</p>
                     <div class="hero-actions">
-                        <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-dore">Réserver un échange</a>
+                        <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-dore">Réserver un échange de 15 min</a>
                         <a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan%20au%20sujet%20de%20la%20formation%20Shiatsu%20Professionnel." class="btn btn-contour">Contacter l'école</a>
                     </div>
                     <p class="contact-line">Par téléphone ou SMS : <a href="tel:+33768928854">07 68 92 88 54</a></p>
@@ -1238,8 +1244,8 @@ section { padding: 88px 0; }
                 <dl class="stage-facts">
                     <div><dt>Volume</dt><dd>Environ 1 600 h sur 4 ans</dd></div>
                     <div><dt>Accès aux cours</dt><dd>À vie</dd></div>
-                    <div><dt>En présentiel</dt><dd>2 week-ends de pratique</dd></div>
-                    <div><dt>Lignée</dt><dd>Namikoshi → André Nahum</dd></div>
+                    <div><dt>En présentiel</dt><dd>2 week-ends de pratique compris</dd></div>
+                    <div><dt>Tarif</dt><dd>4 500 €</dd></div>
                     
                 </dl>
             </div>
@@ -1255,7 +1261,7 @@ section { padding: 88px 0; }
                 <div class="intro-text">
                     <p class="lead-serif">Observer, comprendre, puis choisir sa pratique.</p>
                     <p>« Depuis plus de vingt ans, je pratique le Shiatsu et la médecine traditionnelle chinoise, et je les enseigne depuis plus de dix ans. Ma pédagogie s'appuie sur une idée essentielle : ne pas appliquer un protocole sans chercher à comprendre la situation de la personne. »</p>
-                    <p>J'ai été formée par <strong>André Nahum</strong>, dans la lignée de <strong>Tokujiro Namikoshi</strong>, le fondateur du Shiatsu moderne. C'est cette transmission que je poursuis aujourd'hui avec mes élèves.</p>
+                    <p>Je me suis formée auprès d'<strong>André Nahum</strong>, maître de shiatsu formé au Japon à la méthode <strong>Namikoshi</strong>. C'est cette transmission que je poursuis aujourd'hui avec mes élèves.</p>
                     <p class="signature">— Guylaine Juan, fondatrice de l'école</p>
                 </div>
             </div>
@@ -1304,7 +1310,7 @@ section { padding: 88px 0; }
                     <article class="card">
                         <span class="card-number">2</span>
                         <h3>Week-ends de pratique</h3>
-                        <p>Deux week-ends en présentiel pour expérimenter les gestes et la pratique du bilan.</p>
+                        <p>Deux week-ends en présentiel, compris dans le tarif, pour expérimenter les gestes et la pratique du bilan. Ils se déplacent partout en France : le lieu est précisé pour chaque session.</p>
                     </article>
                     <article class="card">
                         <span class="card-number">Chaque semaine</span>
@@ -1361,7 +1367,8 @@ section { padding: 88px 0; }
                             <li><strong>Un premier échange de 15 minutes</strong> pour parler de votre projet, de votre expérience et vérifier si la formation correspond à ce que vous recherchez.</li>
                             <li><strong>Un entretien de 45 minutes</strong>, si votre projet s'y prête, pour vous présenter en détail le programme, l'organisation et les modalités.</li>
                         </ol>
-                        <div class="inline-actions"><a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-brun">Réserver un échange</a><a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan%20au%20sujet%20de%20la%20formation%20Shiatsu%20Professionnel." class="btn btn-contour-brun">Contacter l'école</a></div>
+                        <p class="offre-prix-bloc">4 500 €<span>2 week-ends de pratique compris · paiement échelonné possible</span></p>
+                        <div class="inline-actions"><a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-brun">Réserver un échange de 15 min</a><a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan%20au%20sujet%20de%20la%20formation%20Shiatsu%20Professionnel." class="btn btn-contour-brun">Contacter l'école</a></div>
                         <p class="contact-line on-light">Par téléphone ou SMS : <a href="tel:+33768928854">07 68 92 88 54</a></p>
                     </div>
                 </div>
@@ -1402,7 +1409,7 @@ section { padding: 88px 0; }
                 <h2 id="rejoindre-titre">Parlons de votre projet</h2>
                 <p>Un premier échange de 15 minutes suffit pour savoir si la formation vous correspond.</p>
                 <div class="hero-actions">
-                    <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-dore">Réserver un échange</a>
+                    <a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener" class="btn btn-dore">Réserver un échange de 15 min</a>
                     <a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan%20au%20sujet%20de%20la%20formation%20Shiatsu%20Professionnel." class="btn btn-contour">Contacter l'école</a>
                 </div>
                 <p class="contact-line">Par téléphone ou SMS : <a href="tel:+33768928854">07 68 92 88 54</a></p>
@@ -1428,7 +1435,7 @@ section { padding: 88px 0; }
                         <li><a href="mailto:equipe@ecole-shiatsu-guylaine-juan.com">equipe@ecole-shiatsu-guylaine-juan.com</a></li>
                         <li><a href="tel:+33768928854">07 68 92 88 54</a></li>
                         <li><a href="sms:+33768928854?&amp;body=Bonjour%2C%20j%27aimerais%20contacter%20l%27%C3%89cole%20de%20Shiatsu%20Guylaine%20Juan.">Envoyer un SMS</a></li>
-                        <li><a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener">Réserver un échange</a></li>
+                        <li><a href="https://calendly.com/team-ecole-shiatsu/30min" target="_blank" rel="noopener">Réserver un échange de 15 min</a></li>
                     </ul>
                 </div>
 
